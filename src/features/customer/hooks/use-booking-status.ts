@@ -61,6 +61,9 @@ export function useBookingStatus({
         slot?: string | null;
         phone?: string | null;
         price?: number;
+        discountAmount?: number;
+        promoCode?: string | null;
+        theme?: import("@/features/customer/types").SiteBookingTheme | null;
         siteId?: string | null;
         siteName: string;
         siteAddress?: string | null;
@@ -87,6 +90,9 @@ export function useBookingStatus({
         slotText: d.slot ?? null,
         phone: d.phone ?? null,
         priceAmount: d.price,
+        discountAmount: d.discountAmount ?? 0,
+        promoCode: d.promoCode ?? null,
+        theme: d.theme ?? null,
         paymentMethod: d.paymentMethod ?? null,
         paymentInstructions: d.paymentInstructions ?? null,
         media: (d.media ?? []).map((m) => ({

@@ -22,6 +22,7 @@ export const SUBDOMAIN_CONFIG = {
       "/profile",
       "/sites",
       "/testimonials",
+      "/promo-codes",
       "/users",
     ] as const,
     defaultPath: "/admin/login",

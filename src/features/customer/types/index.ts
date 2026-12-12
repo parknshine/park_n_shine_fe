@@ -34,6 +34,19 @@ export const BOOKING_STATUS_TONES: Record<BookingStatus, StatusBadgeTone> = {
   STALE: "danger",
 };
 
+/** Null fields keep the default Park & Shine booking colors. */
+export interface SiteBookingTheme {
+  primary: string | null;
+  primaryBright: string | null;
+  background: string | null;
+}
+
+export const DEFAULT_BOOKING_THEME = {
+  primary: "#006289",
+  primaryBright: "#1db1f1",
+  background: "#eff8fe",
+} as const;
+
 export interface SiteQrResolution {
   qrId: string;
   siteName: string;
@@ -43,6 +56,8 @@ export interface SiteQrResolution {
   rotatedAt?: string | null;
   /** Resolved wash price for this site. */
   price?: number;
+  /** Present only for a QR landing. Null means the default theme. */
+  theme?: SiteBookingTheme | null;
 }
 
 export interface BookingMedia {
@@ -78,6 +93,10 @@ export interface CustomerBooking {
   slotText?: string | null;
   phone?: string | null;
   priceAmount?: number;
+  discountAmount?: number;
+  promoCode?: string | null;
+  /** Set when this booking was opened from a site QR and that site has custom colors. */
+  theme?: SiteBookingTheme | null;
   currency?: "IDR";
   estimatedReadyAt?: string | null;
   paymentMethod: string | null;

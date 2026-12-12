@@ -244,6 +244,16 @@ export function BookingDetailDrawer({
                         )}
                   </dd>
 
+                  {(booking.discountAmount ?? 0) > 0 && (
+                    <>
+                      <dt className='text-muted-foreground'>{t("drawer.promo")}</dt>
+                      <dd className='font-medium text-emerald-700'>
+                        -{formatPrice(booking.discountAmount ?? 0, booking.currency ?? "IDR")}
+                        {booking.promoCode ? ` · ${booking.promoCode}` : ""}
+                      </dd>
+                    </>
+                  )}
+
                   <dt className='text-muted-foreground'>
                     {t("drawer.elapsed")}
                   </dt>

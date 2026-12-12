@@ -59,3 +59,14 @@ export function useResolvedWashPrice(
   const site = siteId ? sites.find((s) => s.id === siteId) : undefined;
   return resolveBookingDisplayPrice(site, bookingPrice);
 }
+
+/** Once a promo is attached, the booking price is the amount to charge. */
+export function priceWithPromo(
+  sitePrice: number | undefined,
+  booking?: { promoCode?: string | null; priceAmount?: number } | null,
+): number | undefined {
+  if (booking?.promoCode && typeof booking.priceAmount === "number") {
+    return booking.priceAmount;
+  }
+  return sitePrice;
+}

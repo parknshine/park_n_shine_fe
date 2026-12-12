@@ -236,6 +236,24 @@
       "processing": "Memproses...",
       "disclaimer": "*Dengan mengklik \"Bayar Sekarang\", Anda menyetujui Syarat & Ketentuan serta Kebijakan Privasi yang berlaku untuk layanan Park and Shine."
     },
+    "promo": {
+      "label": "Kode promo",
+      "placeholder": "Masukkan kode",
+      "apply": "Pakai",
+      "applying": "Memakai...",
+      "remove": "Hapus",
+      "applied": "Kode {{code}} dipakai",
+      "off": "Diskon {{amount}}",
+      "errors": {
+        "notFound": "Kode promo tidak ditemukan",
+        "inactive": "Kode promo ini tidak aktif",
+        "expired": "Kode promo ini sudah kedaluwarsa",
+        "quota": "Kuota kode promo ini sudah habis",
+        "site": "Kode promo ini tidak berlaku di lokasi ini",
+        "charged": "Kode tidak bisa diubah setelah pembayaran dimulai",
+        "generic": "Gagal memakai kode promo"
+      }
+    },
     "summary": {
       "plate": "Plat Nomor",
       "slot": "Slot Parkir",

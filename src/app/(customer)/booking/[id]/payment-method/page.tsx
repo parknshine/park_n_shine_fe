@@ -12,6 +12,8 @@ import {
   filterEnabledPaymentCategories,
 } from "@/features/customer/payment-methods";
 import { BookingExpiredModal } from "@/features/customer/components/booking-expired-modal";
+import { PromoCodeField } from "@/features/customer/components/promo-code-field";
+import { priceWithPromo } from "@/features/customer/hooks/use-public-sites";
 import { AppShell } from "@/components/shared";
 
 const IS_SNAP_MODE = process.env.NEXT_PUBLIC_SKIP_PAYMENT_METHOD_SELECTION === "true";
@@ -42,7 +44,8 @@ function PaymentMethodContent() {
   const token = searchParams.get("token") ?? "";
 
   const { booking } = useBookingStatus({ bookingId, signedToken: token });
-  const priceAmount = useResolvedWashPrice(booking?.siteId, booking?.priceAmount);
+  const sitePrice = useResolvedWashPrice(booking?.siteId, booking?.priceAmount);
+  const priceAmount = priceWithPromo(sitePrice, booking);
   const { charge, isCharging, error } = useChargePayment(bookingId, token);
   const { enabledPaymentMethods } = usePublicSettings();
   const [loadingMethod, setLoadingMethod] = useState<string | null>(null);
@@ -108,6 +111,17 @@ function PaymentMethodContent() {
             {error}
           </div>
         )}
+
+        {bookingId && token ? (
+          <PromoCodeField
+            bookingId={bookingId}
+            signedToken={token}
+            siteId={booking?.siteId}
+            appliedCode={booking?.promoCode}
+            discountAmount={booking?.discountAmount}
+            disabled={Boolean(booking?.paymentInstructions)}
+          />
+        ) : null}
 
         {/* ── Categories ────────────────────────────────────────────── */}
         <div className="space-y-5">

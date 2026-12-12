@@ -236,6 +236,24 @@
       "processing": "Processing...",
       "disclaimer": "*By clicking \"Pay Now\", you agree to the Terms & Conditions and Privacy Policy applicable to the Park and Shine service."
     },
+    "promo": {
+      "label": "Promo code",
+      "placeholder": "Enter code",
+      "apply": "Apply",
+      "applying": "Applying...",
+      "remove": "Remove",
+      "applied": "Code {{code}} applied",
+      "off": "{{amount}} off",
+      "errors": {
+        "notFound": "Promo code not found",
+        "inactive": "This promo code is not active",
+        "expired": "This promo code has expired",
+        "quota": "This promo code has been fully used",
+        "site": "This promo code does not apply at this location",
+        "charged": "The code cannot be changed after payment has started",
+        "generic": "Could not apply this promo code"
+      }
+    },
     "summary": {
       "plate": "Plate Number",
       "slot": "Parking Slot",
