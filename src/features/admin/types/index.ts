@@ -142,6 +142,10 @@ export interface ReportBookingRow {
   crewName: string | null;
   status: string;
   price: number;
+  /** Amount taken off by a promo code. Absent on older rows. */
+  discountAmount?: number;
+  /** Promo code applied to this booking, when there is one. */
+  promoCode?: string | null;
   paidAt: string | null;
   refundedAmount: number;
   paymentMethod: string | null;
@@ -206,6 +210,10 @@ export interface AdminSiteDetail {
   lng?: number | null;
   /** Null = use global wash price from app settings. */
   price: number | null;
+  /** Null = default booking colors. Applied only to QR bookings for this site. */
+  themePrimary: string | null;
+  themePrimaryBright: string | null;
+  themeBackground: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -240,6 +248,9 @@ export interface UpdateSitePayload {
   lat?: number | null;
   lng?: number | null;
   price?: number | null;
+  themePrimary?: string | null;
+  themePrimaryBright?: string | null;
+  themeBackground?: string | null;
 }
 
 export interface GenerateQrPayload {

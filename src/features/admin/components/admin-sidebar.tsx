@@ -11,6 +11,7 @@ import {
   ScrollText,
   Settings,
   Shield,
+  Ticket,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ const MENU_ICONS: Record<string, typeof LayoutGrid> = {
   "/audit": ScrollText,
   "/crew-members": Users,
   "/testimonials": MessageSquare,
+  "/promo-codes": Ticket,
   "/settings": Settings,
 };
 

@@ -20,6 +20,8 @@ export type {
   BroadcastAllPayload,
 } from "./use-admin-email";
 export * from "./use-admin-testimonials";
+export { useAdminPromoCodes } from "./use-admin-promo-codes";
+export type { AdminPromoCode, PromoCodePayload, PromoCodePatch } from "./use-admin-promo-codes";
 export { useSiteSelection } from "./use-site-selection";
 export { useAdminEscalations } from "./use-admin-escalations";
 export { useAdminExpiringJobs } from "./use-admin-expiring-jobs";

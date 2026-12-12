@@ -7,7 +7,8 @@ import { BookingSummaryCard } from "@/features/customer/components/booking-summa
 import { BookingLocationCard } from "@/features/customer/components/booking-location-card";
 import { StepProgressBar } from "@/features/customer/components/step-progress-bar";
 import { PayButton } from "@/features/customer/components/pay-button";
-import { useBookingStatus, useResolvedWashPrice } from "@/features/customer/hooks";
+import { PromoCodeField } from "@/features/customer/components/promo-code-field";
+import { priceWithPromo, useBookingStatus, useResolvedWashPrice } from "@/features/customer/hooks";
 import { useTranslation } from "@/i18n";
 import { sanitizePlateOrSlot } from "@/features/customer/utils/plate";
 
@@ -48,10 +49,11 @@ function ConfirmContent() {
     pollIntervalMs: Infinity,
     enabled: !!bookingId && !!token,
   });
-  const priceAmount = useResolvedWashPrice(
+  const sitePrice = useResolvedWashPrice(
     siteId ?? booking?.siteId,
     booking?.priceAmount,
   );
+  const priceAmount = priceWithPromo(sitePrice, booking);
 
   const locationName = loc ?? booking?.siteName ?? "";
   const locationAddress = addr ?? booking?.siteAddress ?? undefined;
@@ -96,6 +98,14 @@ function ConfirmContent() {
             />
           )}
         </div>
+
+        <PromoCodeField
+          bookingId={bookingId}
+          signedToken={token}
+          siteId={siteId}
+          appliedCode={booking?.promoCode}
+          discountAmount={booking?.discountAmount}
+        />
 
         <PayButton
           bookingId={bookingId}

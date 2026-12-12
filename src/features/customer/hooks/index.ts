@@ -6,6 +6,7 @@ export {
   publicSiteOptionLabel,
   resolveBookingDisplayPrice,
   useResolvedWashPrice,
+  priceWithPromo,
 } from "./use-public-sites";
 export { usePaymentAction } from "./use-payment-action";
 export { usePhotoUpload } from "./use-photo-upload";

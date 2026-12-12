@@ -34,6 +34,7 @@ const PAGE_TITLE_KEYS: Record<string, string> = {
   "/reports": "reports.title",
   "/audit": "audit.title",
   "/settings": "settings.title",
+  "/promo-codes": "promoCodes.title",
   "/profile": "profilePage.title",
 };
 

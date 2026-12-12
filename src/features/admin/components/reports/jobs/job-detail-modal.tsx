@@ -200,6 +200,17 @@ export function JobDetailModal({
                   {formatRupiah(row.price)}
                 </span>
               </div>
+              {(row.discountAmount ?? 0) > 0 && (
+                <div className='flex items-center justify-between gap-4 px-4 py-3'>
+                  <span className='text-xs text-muted-foreground'>
+                    {t("reports.jobDetail.promo")}
+                  </span>
+                  <span className='text-right font-mono text-xs font-semibold text-emerald-700'>
+                    -{formatRupiah(row.discountAmount ?? 0)}
+                    {row.promoCode ? ` · ${row.promoCode}` : ""}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Refund */}

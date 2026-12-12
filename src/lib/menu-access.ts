@@ -15,6 +15,7 @@ export const ADMIN_MENUS = [
   { href: "/audit", key: "sidebar.auditTrail" },
   { href: "/crew-members", key: "sidebar.crew" },
   { href: "/testimonials", key: "sidebar.testimonials" },
+  { href: "/promo-codes", key: "sidebar.promoCodes" },
   { href: "/settings", key: "sidebar.settings" },
 ] as const;
 

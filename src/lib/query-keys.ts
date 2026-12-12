@@ -37,6 +37,7 @@ export const queryKeys = {
     crew: () => ["admin", "crew"] as const,
     shifts: (siteId: string) => ["admin", "sites", siteId, "shifts"] as const,
     testimonials: () => ["admin", "testimonials"] as const,
+    promoCodes: () => ["admin", "promo-codes"] as const,
     tipCrewSummary: (period: string, siteId: string) =>
       ["admin", "tips", "crew-summary", period, siteId] as const,
     tipList: (

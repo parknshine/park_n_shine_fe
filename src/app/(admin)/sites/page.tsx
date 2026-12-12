@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import { useTranslation } from "@/i18n";
 import { useAdminSites } from "@/features/admin/hooks";
+import { DEFAULT_BOOKING_THEME } from "@/features/customer/types";
 import type {
   AdminSiteDetail,
   CreateSitePayload,
@@ -348,6 +349,9 @@ interface EditFormState {
   lat: number | null;
   lng: number | null;
   priceInput: string;
+  themePrimary: string | null;
+  themePrimaryBright: string | null;
+  themeBackground: string | null;
 }
 
 function EditSiteModal({
@@ -376,6 +380,9 @@ function EditSiteModal({
     lng: site.lng ?? null,
     priceInput:
       site.price != null ? String(site.price) : "",
+    themePrimary: site.themePrimary ?? null,
+    themePrimaryBright: site.themePrimaryBright ?? null,
+    themeBackground: site.themeBackground ?? null,
   });
   const [pickerOpen, setPickerOpen] = useState(false);
   const [priceError, setPriceError] = useState(false);
@@ -401,6 +408,9 @@ function EditSiteModal({
           lat: form.lat,
           lng: form.lng,
           price: parsedPrice,
+          themePrimary: form.themePrimary,
+          themePrimaryBright: form.themePrimaryBright,
+          themeBackground: form.themeBackground,
         },
       });
       onClose();
@@ -412,7 +422,7 @@ function EditSiteModal({
   return (
     <>
       <div className='fixed inset-0 z-40 flex items-center justify-center bg-black/40'>
-        <div className='w-full max-w-md rounded-lg bg-background border border-border p-6 shadow-lg space-y-4'>
+        <div className='max-h-[90vh] w-full max-w-md overflow-y-auto rounded-lg bg-background border border-border p-6 shadow-lg space-y-4'>
           <h2 className='text-base font-semibold text-foreground'>
             {t("sitesPage.editModal.title")}
           </h2>
@@ -563,6 +573,61 @@ function EditSiteModal({
                   Enter a positive amount or clear to use the global default.
                 </p>
               )}
+            </div>
+            <div className='space-y-2 rounded-lg border border-border p-3'>
+              <div>
+                <p className='text-sm font-medium text-foreground'>
+                  {t("sitesPage.editModal.themeTitle")}
+                </p>
+                <p className='text-xs text-muted-foreground'>
+                  {t("sitesPage.editModal.themeHint")}
+                </p>
+              </div>
+              <div
+                className='h-8 overflow-hidden rounded-md border border-border'
+                style={{
+                  background: `linear-gradient(90deg, ${form.themeBackground ?? DEFAULT_BOOKING_THEME.background} 0 40%, ${form.themePrimary ?? DEFAULT_BOOKING_THEME.primary} 40% 70%, ${form.themePrimaryBright ?? DEFAULT_BOOKING_THEME.primaryBright} 70% 100%)`,
+                }}
+              />
+              {(
+                [
+                  ["themePrimary", "themePrimary", DEFAULT_BOOKING_THEME.primary],
+                  ["themePrimaryBright", "themeAccent", DEFAULT_BOOKING_THEME.primaryBright],
+                  ["themeBackground", "themeBackground", DEFAULT_BOOKING_THEME.background],
+                ] as const
+              ).map(([key, labelKey, fallback]) => (
+                <label key={key} className='flex items-center justify-between gap-3 text-sm'>
+                  <span>
+                    {t(`sitesPage.editModal.${labelKey}`)}
+                    <span className='ml-2 font-mono text-xs text-muted-foreground'>
+                      {form[key] ?? fallback}
+                    </span>
+                  </span>
+                  <input
+                    type='color'
+                    aria-label={t(`sitesPage.editModal.${labelKey}`)}
+                    value={form[key] ?? fallback}
+                    onChange={(e) =>
+                      setForm((current) => ({ ...current, [key]: e.target.value }))
+                    }
+                    className='h-9 w-12 cursor-pointer rounded border border-[#7d919a] bg-white p-0.5'
+                  />
+                </label>
+              ))}
+              <button
+                type='button'
+                className='text-xs font-medium text-primary hover:underline'
+                onClick={() =>
+                  setForm((current) => ({
+                    ...current,
+                    themePrimary: null,
+                    themePrimaryBright: null,
+                    themeBackground: null,
+                  }))
+                }
+              >
+                {t("sitesPage.editModal.themeReset")}
+              </button>
             </div>
             <div className='flex gap-2 pt-2'>
               <Button type='submit' disabled={isUpdating}>
